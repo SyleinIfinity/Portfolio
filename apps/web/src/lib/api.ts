@@ -2,6 +2,7 @@ import type {
   Achievement,
   AuditLogItem,
   AuthUser,
+  BlogPost,
   HealthPayload,
   PortfolioPayload,
   TamperCheckResponse,
@@ -101,6 +102,17 @@ export const api = {
         body: JSON.stringify({ sha256 }),
       },
     ),
+  checkFile: (code: string, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return request<TamperCheckResponse>(
+      `/verify/${encodeURIComponent(code)}/check-file`,
+      {
+        method: 'POST',
+        body: formData,
+      },
+    );
+  },
   login: (email: string, password: string) =>
     request<{ accessToken: string; user: AuthUser }>('/auth/login', {
       method: 'POST',
@@ -133,6 +145,7 @@ export const api = {
       { method: 'DELETE' },
       true,
     ),
+  listAdminPosts: () => request<BlogPost[]>('/admin/posts', {}, true),
   getAuditLogs: () => request<AuditLogItem[]>('/admin/audit-logs', {}, true),
   resetDemo: () =>
     request<{ resetAt: string; counts: Record<string, number> }>(
