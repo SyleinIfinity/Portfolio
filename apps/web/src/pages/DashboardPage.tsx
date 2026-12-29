@@ -94,6 +94,22 @@ export function DashboardPage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!activeEvidence) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveEvidence(null);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeEvidence]);
+
   const filteredSkills = useMemo(() => {
     if (!data) return [];
     if (!selectedDomain) return data.skills;
@@ -145,6 +161,12 @@ export function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-transparent text-plate-ink">
+      <a
+        href="#m1-profile"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-plate-ink focus:bg-plate-ground focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:text-plate-ink"
+      >
+        {t('Chuyển nhanh đến nội dung chính', 'Skip to main content')}
+      </a>
       <TopTokenBar health={health} domain={domainStr} />
 
       {loading && (
@@ -295,7 +317,11 @@ export function DashboardPage() {
                     <div className="relative border border-plate-hairline">
                       <img
                         src={data.profile.avatarUrl}
-                        alt={`${data.profile.fullName} — ${data.profile.roleTitleVi}`}
+                        alt={
+                          lang === 'vi'
+                            ? `${data.profile.fullName} — ${data.profile.roleTitleVi}`
+                            : `${data.profile.fullName} — ${data.profile.roleTitleEn}`
+                        }
                         className="block w-full aspect-[4/4.05] object-cover object-[50%_22%]"
                       />
                       {/* Rotating circular verification seal overlapping bottom-left corner cleanly clear of crosshair */}
@@ -934,19 +960,27 @@ export function DashboardPage() {
                               <div className="grid grid-cols-2 gap-2">
                                 <img
                                   src={ach.evidenceGallery[0]}
-                                  alt={`${ach.titleVi} — Trang 1`}
+                                  alt={
+                                    lang === 'vi'
+                                      ? `${ach.titleVi} — Trang 1`
+                                      : `${ach.titleEn} — Page 1`
+                                  }
                                   className="h-44 w-full object-cover object-top border border-plate-hairline/60"
                                 />
                                 <img
                                   src={ach.evidenceGallery[1]}
-                                  alt={`${ach.titleVi} — Trang 2 (Điểm 9.5/10 & Dấu đỏ VNPT)`}
+                                  alt={
+                                    lang === 'vi'
+                                      ? `${ach.titleVi} — Trang 2 (Điểm 9.5/10 & Dấu đỏ VNPT)`
+                                      : `${ach.titleEn} — Page 2 (9.5/10 Score & Official VNPT Seal)`
+                                  }
                                   className="h-44 w-full object-cover object-[55%_28%] border border-plate-hairline/60"
                                 />
                               </div>
                             ) : (
                               <img
                                 src={ach.evidenceGallery[0]}
-                                alt={ach.titleVi}
+                                alt={lang === 'vi' ? ach.titleVi : ach.titleEn}
                                 className="h-44 w-full object-cover object-center"
                               />
                             )}
@@ -1093,7 +1127,7 @@ export function DashboardPage() {
                       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-plate-muted tabular-nums-strict">
                         <span>
                           {new Date(post.publishedAt).toLocaleDateString(
-                            'vi-VN',
+                            lang === 'vi' ? 'vi-VN' : 'en-US',
                           )}
                         </span>
                         <span aria-hidden="true">/</span>
@@ -1168,7 +1202,14 @@ export function DashboardPage() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activeEvidence.titleVi}
+          aria-label={
+            lang === 'vi' ? activeEvidence.titleVi : activeEvidence.titleEn
+          }
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setActiveEvidence(null);
+            }
+          }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-plate-ink/65 p-4"
         >
           <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-plate-ink bg-plate-ground p-6">
@@ -1188,7 +1229,7 @@ export function DashboardPage() {
                 type="button"
                 onClick={() => setActiveEvidence(null)}
                 className="border border-plate-ink p-2 hover:bg-plate-ink hover:text-plate-ground"
-                aria-label="Đóng"
+                aria-label={t('Đóng', 'Close')}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1201,7 +1242,11 @@ export function DashboardPage() {
                 >
                   <img
                     src={imgUrl}
-                    alt={`${activeEvidence.titleVi} — Trang ${idx + 1}`}
+                    alt={
+                      lang === 'vi'
+                        ? `${activeEvidence.titleVi} — Trang ${idx + 1}`
+                        : `${activeEvidence.titleEn} — Page ${idx + 1}`
+                    }
                     className="w-full h-auto"
                   />
                   <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-plate-muted">
