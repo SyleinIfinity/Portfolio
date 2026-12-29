@@ -15,14 +15,14 @@
 - **Ảnh chụp màn hình Dashboard:** *(Xem hoặc cập nhật sau khi deploy chính thức lên `.id.vn`)*
 
 ### Điểm nổi bật bám sát Thể lệ & Phụ lục 3 (Bảng A)
-1. **Đầy đủ M1–M7 động hoàn toàn từ PostgreSQL (không viết cứng HTML):** M1 Giới thiệu & CV PDF động không lộ PII, M2 Học vấn, M3 Kỹ năng & 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT), M4 Dự án & sản phẩm, M5 Thành tích & minh chứng xác thực, M6 Hoạt động & kinh nghiệm theo năm, M7 Nhật ký phát triển.
+1. **Đầy đủ M1–M7 động hoàn toàn từ PostgreSQL (không viết cứng HTML):** M1 Giới thiệu & CV PDF động không lộ PII, M2 Học vấn, M3 Kỹ năng & 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT), M4 Dự án & sản phẩm, M5 Thành tích & minh chứng xác thực, M6 Hoạt động & kinh nghiệm theo năm, M7 Nhật ký phát triển (hỗ trợ cả bản nháp và xuất bản).
 2. **Biểu đồ Radar 6 Miền Năng lực số tương tác:** Bấm vào từng miền trên Radar lọc chéo trực tiếp các kỹ năng (M3) và dự án (M4) làm minh chứng.
 3. **Luồng Chứng thực Minh chứng & Chống làm giả (RBAC 3 vai trò):**
-   - `GUEST`: xem công khai, tra cứu `/verify/:code`, quét QR và chạy **Tamper Check** (tính SHA-256 tệp trực tiếp trên trình duyệt bằng Web Crypto API rồi đối chiếu chữ ký số **Ed25519**).
-   - `ADMIN`: quản trị thêm/sửa/xóa toàn bộ M1–M7, xem Audit Log, khôi phục dữ liệu demo (`Reset Demo`). Khi `ADMIN` sửa thông tin cốt lõi của minh chứng đã ký, hệ thống tự động đưa trạng thái về `PENDING` để chống sửa đổi sau xác thực.
+   - `GUEST`: xem công khai, tra cứu `/verify/:code` (danh sách mã tải động từ CSDL), xem/sao chép khóa công khai **Ed25519 (PEM)**, quét QR và chạy **Tamper Check** (kéo-thả hoặc chọn tệp để tính SHA-256 trên trình duyệt bằng Web Crypto API, tự động dự phòng qua máy chủ `/check-file` khi chạy trên HTTP).
+   - `ADMIN`: quản trị **thêm / sửa trực tiếp (inline edit) / xóa** toàn bộ M1–M7, bật/tắt xuất bản bài nháp M7, xem Audit Log (kèm nhật ký `LOGIN_SUCCESS`/`LOGIN_FAILED`), khôi phục dữ liệu demo (`Reset Demo`). Khi `ADMIN` sửa thông tin cốt lõi (`verificationCode`, tiêu đề, đơn vị cấp, ngày cấp hoặc tệp) của minh chứng đã ký, hệ thống tự động xóa chữ ký Ed25519 và đưa về `PENDING` để chống làm giả sau xác thực.
    - `VERIFIER`: duyệt hàng đợi minh chứng, ký số **Ed25519** hoặc thu hồi (`REVOKED`) kèm nhật ký kiểm toán.
-4. **Live Ops Telemetry & Sinh CV PDF động:** Hiển thị độ trễ DB, trạng thái API, phiên bản tag/commit, dấu vân tay khóa công khai Ed25519; nút tải CV PDF tự động sinh từ CSDL kèm mã QR xác thực và font tiếng Việt chuẩn (`Noto Sans`), ẩn hoàn toàn PII nhạy cảm (K13).
-5. **Song ngữ Việt – Anh (VI / EN)** và chuẩn responsive di động (375px, K5).
+4. **Live Ops Telemetry & Sinh CV PDF động:** Hiển thị độ trễ DB, trạng thái API (trả HTTP `503` nếu mất kết nối DB), phiên bản tag/commit, dấu vân tay khóa công khai Ed25519; nút tải CV PDF tự động sinh từ CSDL kèm bảng điểm 6 miền Thông tư 02/2025, mã QR xác thực, font tiếng Việt chuẩn (`Noto Sans`), header `Cache-Control: no-store` và ẩn hoàn toàn PII nhạy cảm (K13).
+5. **Song ngữ Việt – Anh (VI / EN) lưu trạng thái & Khả năng tiếp cận (A11y):** Ghi nhớ ngôn ngữ chọn (`localStorage` + đồng bộ `<html lang>`), hỗ trợ skip-link bàn phím, phím `ESC` đóng lightbox minh chứng và chuẩn responsive di động (375px, K5).
 
 ---
 
@@ -139,12 +139,13 @@ docker compose up --build
 
 > Khi container `api` khởi động, script `docker-entrypoint.sh` tự động chạy `prisma migrate deploy` và nạp dữ liệu mẫu idempotent (`prisma/seed.ts`) — không cần thao tác thủ công.
 
-### Khởi chạy dev thủ công (không qua container web/api)
+### Khởi chạy dev thủ công & Kiểm thử tự động
 ```bash
-npm install
+npm ci
 npm run db:generate
-npm run check          # Chạy TypeScript check, Jest unit tests và production build
+npm run check          # TypeScript check (API + Web), 4 Jest suites (11 unit tests) và production build
 ```
+CI trên GitHub Actions (`.github/workflows/ci.yml`) tự động kiểm tra cổng an toàn K9/K13 (chặn `.env` và private key PEM), chạy `npm ci && npm run check`, kiểm tra build cả 2 Dockerfile và tự động chuẩn hóa tên owner chữ thường để publish image lên GHCR khi gắn tag `v*`.
 
 ---
 
@@ -163,7 +164,8 @@ npm run check          # Chạy TypeScript check, Jest unit tests và production
 
 > **An toàn thông tin & Bảo vệ dữ liệu cá nhân (K9 & K13):**
 > - Tài khoản thử nghiệm `ADMIN` và `VERIFIER` sử dụng mật khẩu riêng cho cuộc thi và được gửi qua Google Form nộp bài — **không chứa mật khẩu thật hay khóa API trong repository**.
-> - Mật khẩu lưu dưới dạng mã băm `scrypt` kèm salt ngẫu nhiên và so sánh bằng `crypto.timingSafeEqual`.
+> - Mật khẩu lưu dưới dạng mã băm `scrypt` kèm salt ngẫu nhiên (`crypto.timingSafeEqual`); endpoint `POST /api/auth/login` có bộ giới hạn tần suất chống brute-force (HTTP `429` + `Retry-After`) và ghi nhật ký `LOGIN_SUCCESS`/`LOGIN_FAILED` vào `AuditLog`.
+> - CORS giới hạn theo `CORS_ORIGINS` và `PORTFOLIO_DOMAIN`; chặn path traversal khi băm tệp minh chứng; chuẩn hóa kiểm tra đầu vào bằng `PartialType` DTO + `PrismaExceptionFilter` (`404`/`409`/`400`); ẩn email tài khoản Verifier khỏi API công khai `/api/verify/:code`; Nginx bổ sung security headers (`nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`) và giới hạn tải tệp `12MB`.
 > - Hồ sơ và CV PDF động đã loại bỏ hoàn toàn thông tin cá nhân nhạy cảm (số CCCD, địa chỉ nhà chi tiết, ngày sinh, SĐT cá nhân).
 
 ---
