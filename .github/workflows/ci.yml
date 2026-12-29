@@ -16,13 +16,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Security & privacy gate (K9 / K13)
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vq '\.env\.example$'; then
+            echo "ERROR: Environment secret file tracked in repository!"
+            exit 1
+          fi
+          if git grep -nE '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'; then
+            echo "ERROR: Raw private key detected in tracked files!"
+            exit 1
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-      - run: npm install
+      - run: npm ci
       - run: npm run db:generate
       - run: npm run check
+
+  docker-verify:
+    needs: verify
+    runs-on: ubuntu-latest
+    if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   docker-publish:
     needs: verify
@@ -30,6 +64,11 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/checkout@v4
+      - name: Normalize lowercase GHCR owner
+        id: meta
+        run: |
+          echo "owner=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -41,13 +80,13 @@ jobs:
           file: apps/api/Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/portfolio-api:${{ github.ref_name }}
-            ghcr.io/${{ github.repository_owner }}/portfolio-api:latest
+            ghcr.io/${{ steps.meta.outputs.owner }}/portfolio-api:${{ github.ref_name }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/portfolio-api:latest
       - uses: docker/build-push-action@v6
         with:
           context: .
           file: apps/web/Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/portfolio-web:${{ github.ref_name }}
-            ghcr.io/${{ github.repository_owner }}/portfolio-web:latest
+            ghcr.io/${{ steps.meta.outputs.owner }}/portfolio-web:${{ github.ref_name }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/portfolio-web:latest
