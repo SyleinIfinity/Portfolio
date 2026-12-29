@@ -23,7 +23,7 @@ jobs:
             echo "ERROR: Environment secret file tracked in repository!"
             exit 1
           fi
-          if git grep -nE '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'; then
+          if git grep -nE -e '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----' -- ':!.github/workflows/ci.yml'; then
             echo "ERROR: Raw private key detected in tracked files!"
             exit 1
           fi
