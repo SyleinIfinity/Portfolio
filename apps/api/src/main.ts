@@ -6,6 +6,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { PrismaExceptionFilter } from './common/prisma-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -63,6 +64,7 @@ async function bootstrap() {
       forbidNonWhitelisted: false,
     }),
   );
+  app.useGlobalFilters(new PrismaExceptionFilter());
 
   // Serve bundled evidence assets directly when API runs standalone (e.g. Render)
   const evidenceDir = [

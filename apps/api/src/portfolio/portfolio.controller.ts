@@ -1,5 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import type { Response } from 'express';
 import { PortfolioService } from './portfolio.service';
 
 @ApiTags('Public Portfolio')
@@ -13,7 +14,11 @@ export class PortfolioController {
   }
 
   @Get('health')
-  getHealth() {
-    return this.portfolioService.getHealth();
+  async getHealth(@Res({ passthrough: true }) res: Response) {
+    const payload = await this.portfolioService.getHealth();
+    if (payload.db !== 'connected') {
+      res.status(HttpStatus.SERVICE_UNAVAILABLE);
+    }
+    return payload;
   }
 }

@@ -23,7 +23,13 @@ import {
   ExperienceDto,
   ProjectDto,
   SkillDto,
+  UpdateAchievementDto,
+  UpdateBlogPostDto,
+  UpdateEducationDto,
+  UpdateExperienceDto,
   UpdateProfileDto,
+  UpdateProjectDto,
+  UpdateSkillDto,
 } from './admin.dto';
 
 @ApiTags('Admin CRUD (M1–M7)')
@@ -54,7 +60,7 @@ export class AdminController {
   updateEducation(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<EducationDto>,
+    @Body() dto: UpdateEducationDto,
   ) {
     return this.adminService.updateEducation(req.user, id, dto);
   }
@@ -76,7 +82,7 @@ export class AdminController {
   updateSkill(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<SkillDto>,
+    @Body() dto: UpdateSkillDto,
   ) {
     return this.adminService.updateSkill(req.user, id, dto);
   }
@@ -101,7 +107,7 @@ export class AdminController {
   updateProject(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<ProjectDto>,
+    @Body() dto: UpdateProjectDto,
   ) {
     return this.adminService.updateProject(req.user, id, dto);
   }
@@ -126,7 +132,7 @@ export class AdminController {
   updateAchievement(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<AchievementDto>,
+    @Body() dto: UpdateAchievementDto,
   ) {
     return this.adminService.updateAchievement(req.user, id, dto);
   }
@@ -151,7 +157,7 @@ export class AdminController {
   updateExperience(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<ExperienceDto>,
+    @Body() dto: UpdateExperienceDto,
   ) {
     return this.adminService.updateExperience(req.user, id, dto);
   }
@@ -181,7 +187,7 @@ export class AdminController {
   updatePost(
     @Req() req: { user: AuthenticatedUser },
     @Param('id') id: string,
-    @Body() dto: Partial<BlogPostDto>,
+    @Body() dto: UpdateBlogPostDto,
   ) {
     return this.adminService.updatePost(req.user, id, dto);
   }

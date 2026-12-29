@@ -1,3 +1,4 @@
+import { PartialType } from '@nestjs/swagger';
 import {
   AchievementCategory,
   DigitalDomain,
@@ -141,3 +142,10 @@ export class BlogPostDto {
   @IsArray() @IsString({ each: true }) tags: string[];
   @IsOptional() @IsBoolean() published?: boolean;
 }
+
+export class UpdateEducationDto extends PartialType(EducationDto) {}
+export class UpdateSkillDto extends PartialType(SkillDto) {}
+export class UpdateProjectDto extends PartialType(ProjectDto) {}
+export class UpdateAchievementDto extends PartialType(AchievementDto) {}
+export class UpdateExperienceDto extends PartialType(ExperienceDto) {}
+export class UpdateBlogPostDto extends PartialType(BlogPostDto) {}

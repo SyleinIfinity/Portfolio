@@ -11,7 +11,13 @@ import {
   ExperienceDto,
   ProjectDto,
   SkillDto,
+  UpdateAchievementDto,
+  UpdateBlogPostDto,
+  UpdateEducationDto,
+  UpdateExperienceDto,
   UpdateProfileDto,
+  UpdateProjectDto,
+  UpdateSkillDto,
 } from './admin.dto';
 
 @Injectable()
@@ -68,7 +74,7 @@ export class AdminService {
   async updateEducation(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<EducationDto>,
+    dto: UpdateEducationDto,
   ) {
     const updated = await this.prisma.education.update({
       where: { id },
@@ -112,7 +118,7 @@ export class AdminService {
   async updateSkill(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<SkillDto>,
+    dto: UpdateSkillDto,
   ) {
     const updated = await this.prisma.skill.update({
       where: { id },
@@ -156,7 +162,7 @@ export class AdminService {
   async updateProject(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<ProjectDto>,
+    dto: UpdateProjectDto,
   ) {
     const updated = await this.prisma.project.update({
       where: { id },
@@ -214,7 +220,7 @@ export class AdminService {
   async updateAchievement(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<AchievementDto>,
+    dto: UpdateAchievementDto,
   ) {
     const existing = await this.prisma.achievement.findUnique({
       where: { id },
@@ -234,6 +240,7 @@ export class AdminService {
     };
     const nextSha = this.crypto.computeAchievementEvidenceHash(merged);
     const coreChanged =
+      merged.verificationCode !== existing.verificationCode ||
       merged.titleVi !== existing.titleVi ||
       merged.issuerVi !== existing.issuerVi ||
       merged.issueDate !== existing.issueDate ||
@@ -294,7 +301,7 @@ export class AdminService {
   async updateExperience(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<ExperienceDto>,
+    dto: UpdateExperienceDto,
   ) {
     const updated = await this.prisma.experience.update({
       where: { id },
@@ -342,7 +349,7 @@ export class AdminService {
   async updatePost(
     actor: AuthenticatedUser,
     id: string,
-    dto: Partial<BlogPostDto>,
+    dto: UpdateBlogPostDto,
   ) {
     const updated = await this.prisma.blogPost.update({
       where: { id },

@@ -1,7 +1,8 @@
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsHexadecimal, IsOptional, IsString, Length } from 'class-validator';
 
 export class CheckHashDto {
   @IsString()
+  @IsHexadecimal()
   @Length(64, 64)
   sha256: string;
 }
