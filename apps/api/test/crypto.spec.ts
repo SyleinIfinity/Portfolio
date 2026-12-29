@@ -48,4 +48,11 @@ describe('CryptoService (scrypt + SHA-256 + Ed25519)', () => {
     const sha = service.sha256FileIfExists('/evidence/vnpt-eval-p1.jpg');
     expect(sha).toMatch(/^[a-f0-9]{64}$/);
   });
+
+  it('rejects path traversal and arbitrary host file reads in sha256FileIfExists', () => {
+    expect(service.sha256FileIfExists('../../../etc/passwd')).toBeNull();
+    expect(service.sha256FileIfExists('/etc/passwd')).toBeNull();
+    expect(service.sha256FileIfExists('.env')).toBeNull();
+    expect(service.sha256FileIfExists('vnpt-eval-p1.jpg\0.png')).toBeNull();
+  });
 });
