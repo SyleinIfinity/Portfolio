@@ -1,0 +1,12 @@
+# Optional VPS Reverse Proxy with Automatic Let's Encrypt HTTPS for .id.vn
+# Replace phanvankhanh.id.vn with your exact registered .id.vn domain.
+
+phanvankhanh.id.vn {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}

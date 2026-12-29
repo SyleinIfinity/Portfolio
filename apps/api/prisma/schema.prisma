@@ -1,0 +1,237 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VERIFIER
+}
+
+enum SkillCategory {
+  TECHNICAL
+  DEVOPS
+  BA_SOFT
+  LANGUAGE
+}
+
+enum DigitalDomain {
+  DATA_INFO
+  COMM_COLLAB
+  DIGITAL_CONTENT
+  SAFETY
+  PROBLEM_SOLVING
+  AI_APPLICATION
+}
+
+enum ProjectStatus {
+  COMPLETED
+  IN_PROGRESS
+}
+
+enum AchievementCategory {
+  INTERNSHIP
+  SCHOLARSHIP
+  ACADEMIC
+  COMMUNITY
+  CERTIFICATE
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REVOKED
+}
+
+enum ExperienceType {
+  INTERNSHIP
+  LEADERSHIP
+  VOLUNTEER
+  CLUB
+  WORK
+}
+
+model User {
+  id                  String        @id @default(cuid())
+  email               String        @unique
+  name                String
+  passwordHash        String
+  role                Role
+  title               String?
+  organization        String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  verifiedAchievements Achievement[] @relation("VerifiedByUser")
+  auditLogs           AuditLog[]
+}
+
+model Profile {
+  id             String   @id @default("main")
+  fullName       String
+  handle         String
+  roleTitleVi    String
+  roleTitleEn    String
+  universityVi   String
+  universityEn   String
+  facultyVi      String
+  facultyEn      String
+  majorVi        String
+  majorEn        String
+  cohort         String
+  studentId      String
+  gpa            String
+  locationVi     String
+  locationEn     String
+  bioVi          String
+  bioEn          String
+  careerGoalVi   String
+  careerGoalEn   String
+  avatarUrl      String
+  email          String
+  githubUrl      String
+  linkedinUrl    String?
+  domain         String
+  englishNoteVi  String
+  englishNoteEn  String
+  updatedAt      DateTime @updatedAt
+}
+
+model Education {
+  id            String   @id @default(cuid())
+  institutionVi String
+  institutionEn String
+  programVi     String
+  programEn     String
+  period        String
+  gpa           String?
+  highlightsVi  String[]
+  highlightsEn  String[]
+  courses       String[]
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Skill {
+  id             String        @id @default(cuid())
+  name           String
+  category       SkillCategory
+  digitalDomain  DigitalDomain
+  proficiency    Int
+  levelLabelVi   String
+  levelLabelEn   String
+  evidenceNoteVi String
+  evidenceNoteEn String
+  evidenceUrl    String?
+  sortOrder      Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Project {
+  id                  String        @id @default(cuid())
+  slug                String        @unique
+  titleVi             String
+  titleEn             String
+  period              String
+  roleVi              String
+  roleEn              String
+  status              ProjectStatus @default(COMPLETED)
+  problemVi           String
+  problemEn           String
+  solutionVi          String
+  solutionEn          String
+  architectureNotesVi String
+  architectureNotesEn String
+  architectureMermaid String?
+  impactVi            String
+  impactEn            String
+  techStack           String[]
+  digitalDomains      DigitalDomain[]
+  repoUrl             String?
+  liveUrl             String?
+  evidenceUrl         String?
+  featured            Boolean       @default(true)
+  sortOrder           Int           @default(0)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+}
+
+model Achievement {
+  id                 String              @id @default(cuid())
+  verificationCode   String              @unique
+  titleVi            String
+  titleEn            String
+  issuerVi           String
+  issuerEn           String
+  issueDate          String
+  category           AchievementCategory
+  digitalDomain      DigitalDomain
+  descriptionVi      String
+  descriptionEn      String
+  officialUrl        String?
+  evidenceFilePath   String?
+  evidenceGallery    String[]            @default([])
+  evidenceSha256     String
+  verificationStatus VerificationStatus  @default(PENDING)
+  verifiedById       String?
+  verifiedBy         User?               @relation("VerifiedByUser", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt         DateTime?
+  signatureEd25519   String?
+  verifierNote       String?
+  sortOrder          Int                 @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
+
+model Experience {
+  id             String         @id @default(cuid())
+  titleVi        String
+  titleEn        String
+  organizationVi String
+  organizationEn String
+  type           ExperienceType
+  period         String
+  year           Int
+  summaryVi      String
+  summaryEn      String
+  highlightsVi   String[]
+  highlightsEn   String[]
+  evidenceUrl    String?
+  sortOrder      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleVi     String
+  titleEn     String
+  excerptVi   String
+  excerptEn   String
+  contentVi   String
+  contentEn   String
+  tags        String[]
+  published   Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorEmail String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  createdAt  DateTime @default(now())
+}

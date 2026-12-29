@@ -1,0 +1,68 @@
+name: portfolio
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-portfolio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_postgres_password}
+      POSTGRES_DB: ${POSTGRES_DB:-portfolio_db}
+    volumes:
+      - portfolio_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-portfolio} -d ${POSTGRES_DB:-portfolio_db}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      API_PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD:-change_me_postgres_password}@postgres:5432/${POSTGRES_DB:-portfolio_db}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-change_me_long_random_jwt_secret_at_least_32_chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      SIGNING_PRIVATE_KEY: ${SIGNING_PRIVATE_KEY:-}
+      PORTFOLIO_DOMAIN: ${PORTFOLIO_DOMAIN:-phanvankhanh.id.vn}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173,https://phanvankhanh.id.vn}
+      APP_VERSION: ${APP_VERSION:-v1.0-submit}
+      APP_COMMIT_SHA: ${APP_COMMIT_SHA:-local}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@phanvankhanh.id.vn}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe_Admin_2026!}
+      SEED_VERIFIER_EMAIL: ${SEED_VERIFIER_EMAIL:-verifier@ute.udn.vn}
+      SEED_VERIFIER_PASSWORD: ${SEED_VERIFIER_PASSWORD:-ChangeMe_Verifier_2026!}
+    ports:
+      - '${API_PORT:-3000}:3000'
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/api/health || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '${WEB_PORT:-8080}:80'
+
+volumes:
+  portfolio_pgdata:

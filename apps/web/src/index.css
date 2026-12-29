@@ -1,0 +1,196 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --plate-ground: #f5f4f6;
+  --plate-warm: #faf6f5;
+  --plate-cool: #eef3ef;
+  --plate-ink: #16181a;
+  --plate-muted: #555a60;
+  --plate-hairline: #c9c7c4;
+  --plate-seal: #dcddf3;
+  --plate-seal-ink: #2e3266;
+  --plate-verified: #156f52;
+  --plate-vermilion: #b4342b;
+  --plate-amber: #9a5b13;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--plate-ground);
+    color: var(--plate-ink);
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--plate-ground);
+    background-image:
+      radial-gradient(60% 42% at 0% 0%, var(--plate-warm) 0%, transparent 72%),
+      radial-gradient(55% 40% at 100% 100%, var(--plate-cool) 0%, transparent 70%),
+      url('/assets/paper-grain.jpg');
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: auto, auto, 420px 420px;
+    background-blend-mode: normal, normal, multiply;
+    background-attachment: fixed;
+    color: var(--plate-ink);
+    caret-color: var(--plate-ink);
+    overflow-x: clip;
+  }
+
+  * {
+    font-style: normal;
+  }
+
+  ::selection {
+    background-color: var(--plate-seal);
+    color: var(--plate-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--plate-ink);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--plate-ground);
+    border-left: 1px solid var(--plate-hairline);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #b5b3b0;
+    border: 2px solid var(--plate-ground);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--plate-ink);
+  }
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+.plate-dot-void {
+  background-image: radial-gradient(rgba(22, 24, 26, 0.24) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.plate-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: var(--plate-ink);
+  color: var(--plate-ground);
+  border: 1px solid var(--plate-ink);
+  border-radius: 0;
+  padding: 0.8rem 1.35rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
+  cursor: pointer;
+}
+
+.plate-btn-primary:hover {
+  background-color: var(--plate-ground);
+  color: var(--plate-ink);
+}
+
+.plate-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: transparent;
+  color: var(--plate-ink);
+  border: 1px solid var(--plate-ink);
+  border-radius: 0;
+  padding: 0.8rem 1.35rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.1s ease,
+    color 0.1s ease;
+  cursor: pointer;
+}
+
+.plate-btn-secondary:hover {
+  background-color: var(--plate-ink);
+  color: var(--plate-ground);
+}
+
+.plate-input {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--plate-hairline);
+  border-radius: 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--plate-ink);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.plate-input:focus {
+  border-color: var(--plate-ink);
+  background-color: #ffffff;
+  outline: none;
+}
+
+@keyframes plateStampRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.plate-stamp-ring {
+  animation: plateStampRotate 25s linear infinite;
+  transform-origin: center;
+}
+
+.plate-stamp-wrap {
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.plate-stamp-wrap:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-stamp-ring {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
