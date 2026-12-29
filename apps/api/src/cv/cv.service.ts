@@ -105,7 +105,15 @@ export class CvService {
       // Rule
       doc.moveTo(44, 134).lineTo(551, 134).strokeColor('#C9C7C4').lineWidth(1).stroke();
 
+      const ensureSpace = (minHeight = 85) => {
+        const limitY = doc.page.height - doc.page.margins.bottom;
+        if (doc.y + minHeight > limitY) {
+          doc.addPage();
+        }
+      };
+
       const sectionTitle = (title: string) => {
+        ensureSpace(90);
         doc.moveDown(0.7);
         doc.font(fBold).fontSize(10.5).fillColor('#16181A').text(title.toUpperCase());
         const y = doc.y + 2;
@@ -142,6 +150,20 @@ export class CvService {
           ? 'M3 · Skills & 6 Digital Competence Domains (Circular 02/2025)'
           : 'M3 · Kỹ năng & 6 Miền Năng lực số (TT 02/2025/TT-BGDĐT)',
       );
+      if (data.digitalCompetenceRadar?.length) {
+        const radarSummary = data.digitalCompetenceRadar
+          .map(
+            (d) =>
+              `${d.code} ${isEn ? d.shortEn : d.shortVi}: ${d.score}%`,
+          )
+          .join('  |  ');
+        doc
+          .font(fBold)
+          .fontSize(8.5)
+          .fillColor('#16181A')
+          .text(radarSummary, { lineGap: 2 });
+        doc.moveDown(0.25);
+      }
       const skillSummary = data.skills
         .map((s) => `${s.name} (${s.proficiency}%)`)
         .join('  ·  ');
@@ -156,6 +178,7 @@ export class CvService {
       // M4 Projects
       sectionTitle(isEn ? 'M4 · Featured Engineering Projects' : 'M4 · Dự án & Sản phẩm tiêu biểu');
       for (const proj of data.projects.slice(0, 4)) {
+        ensureSpace(64);
         doc.font(fBold).fontSize(9.5).fillColor('#16181A');
         doc.text(`${isEn ? proj.titleEn : proj.titleVi}  [${proj.period}]`);
         doc.font(fBody).fontSize(8.5).fillColor('#525860');
@@ -174,6 +197,7 @@ export class CvService {
           : 'M5 · Thành tích & Minh chứng có thể xác thực',
       );
       for (const ach of data.achievements) {
+        ensureSpace(44);
         doc.font(fBold).fontSize(9).fillColor('#16181A');
         doc.text(
           `${isEn ? ach.titleEn : ach.titleVi}  [${ach.verificationStatus} · ${ach.verificationCode}]`,
@@ -188,6 +212,7 @@ export class CvService {
       // M6 Experience
       sectionTitle(isEn ? 'M6 · Experience & Activities' : 'M6 · Hoạt động & Kinh nghiệm');
       for (const exp of data.experiences) {
+        ensureSpace(48);
         doc.font(fBold).fontSize(9).fillColor('#16181A');
         doc.text(`${isEn ? exp.titleEn : exp.titleVi} — ${isEn ? exp.organizationEn : exp.organizationVi} (${exp.period})`);
         doc.font(fBody).fontSize(8.5).fillColor('#26292E');

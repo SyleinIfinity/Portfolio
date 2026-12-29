@@ -16,6 +16,7 @@ export class CvController {
     const normalizedLang = lang === 'en' ? 'en' : 'vi';
     const pdfBuffer = await this.cvService.generatePdf(normalizedLang);
     res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
     res.setHeader(
       'Content-Disposition',
       `attachment; filename="PhanVanKhanh_ePortfolio_CV_${normalizedLang.toUpperCase()}.pdf"`,
