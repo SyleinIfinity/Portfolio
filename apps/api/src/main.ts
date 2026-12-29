@@ -16,27 +16,44 @@ async function bootstrap() {
     }),
   );
 
-  const corsOrigins = (
-    process.env.CORS_ORIGINS ||
-    'http://localhost:8080,http://localhost:5173,http://127.0.0.1:5173'
-  )
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const portfolioDomain = (
+    process.env.PORTFOLIO_DOMAIN || 'phanvankhanh.id.vn'
+  ).trim();
+  const allowedOrigins = new Set(
+    (
+      process.env.CORS_ORIGINS ||
+      'http://localhost:8080,http://localhost:5173,http://127.0.0.1:5173'
+    )
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+  );
+  if (portfolioDomain) {
+    allowedOrigins.add(`https://${portfolioDomain}`);
+    allowedOrigins.add(`https://www.${portfolioDomain}`);
+  }
+  const isDev = process.env.NODE_ENV !== 'production';
 
   app.enableCors({
     origin: (
       origin: string | undefined,
       callback: (err: Error | null, allow?: boolean) => void,
     ) => {
-      if (!origin || corsOrigins.includes('*') || corsOrigins.includes(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.has('*') ||
+        allowedOrigins.has(origin) ||
+        (isDev && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin))
+      ) {
         callback(null, true);
         return;
       }
-      callback(null, origin.endsWith('.vercel.app') || origin.endsWith('.id.vn'));
+      callback(null, false);
     },
     credentials: true,
   });
+
+  app.enableShutdownHooks();
 
   app.setGlobalPrefix('api');
   app.useGlobalPipes(
@@ -67,7 +84,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api/docs', app, document);
 
-  const port = Number(process.env.API_PORT || process.env.PORT || 3000);
+  const port = Number(process.env.PORT || process.env.API_PORT || 3000);
   await app.listen(port, '0.0.0.0');
   console.log(`e-Portfolio API listening on http://0.0.0.0:${port}/api`);
 }

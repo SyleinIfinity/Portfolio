@@ -99,19 +99,30 @@ export class CryptoService {
   }
 
   sha256FileIfExists(relativeOrAbsPath?: string | null): string | null {
-    if (!relativeOrAbsPath) {
+    if (
+      !relativeOrAbsPath ||
+      relativeOrAbsPath.includes('..') ||
+      relativeOrAbsPath.includes('\0')
+    ) {
       return null;
     }
     const fileName = path.basename(relativeOrAbsPath);
-    const candidates = [
-      relativeOrAbsPath,
-      path.resolve(process.cwd(), 'assets/evidence', fileName),
-      path.resolve(process.cwd(), 'apps/api/assets/evidence', fileName),
-      path.resolve(process.cwd(), '../web/public/evidence', fileName),
-      path.resolve(process.cwd(), 'apps/web/public/evidence', fileName),
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(fileName)) {
+      return null;
+    }
+
+    const allowedDirs = [
+      path.resolve(process.cwd(), 'assets/evidence'),
+      path.resolve(process.cwd(), 'apps/api/assets/evidence'),
+      path.resolve(process.cwd(), '../web/public/evidence'),
+      path.resolve(process.cwd(), 'apps/web/public/evidence'),
     ];
 
-    for (const candidate of candidates) {
+    for (const dir of allowedDirs) {
+      const candidate = path.resolve(dir, fileName);
+      if (!candidate.startsWith(dir + path.sep)) {
+        continue;
+      }
       if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
         const content = fs.readFileSync(candidate);
         return this.sha256Buffer(content);

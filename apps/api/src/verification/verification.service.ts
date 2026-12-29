@@ -17,7 +17,7 @@ export class VerificationService {
       where: { verificationCode: code },
       include: {
         verifiedBy: {
-          select: { name: true, title: true, organization: true, email: true },
+          select: { name: true, title: true, organization: true },
         },
       },
     });

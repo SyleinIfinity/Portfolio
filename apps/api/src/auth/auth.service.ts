@@ -16,11 +16,23 @@ export class AuthService {
     email: string,
     password: string,
   ): Promise<{ accessToken: string; user: AuthenticatedUser }> {
+    const normalizedEmail = email.trim().toLowerCase();
     const user = await this.prisma.user.findUnique({
-      where: { email: email.trim().toLowerCase() },
+      where: { email: normalizedEmail },
     });
 
     if (!user || !this.crypto.verifyPassword(password, user.passwordHash)) {
+      await this.prisma.auditLog.create({
+        data: {
+          actorId: user?.id ?? null,
+          actorEmail: normalizedEmail,
+          actorRole: user?.role ?? 'UNKNOWN',
+          action: 'LOGIN_FAILED',
+          entityType: 'Auth',
+          entityId: user?.id ?? null,
+          summary: `Đăng nhập thất bại cho tài khoản ${normalizedEmail}`,
+        },
+      });
       throw new UnauthorizedException('Email hoặc mật khẩu không chính xác');
     }
 
@@ -33,6 +45,18 @@ export class AuthService {
           '12h') as JwtSignOptions['expiresIn'],
       },
     );
+
+    await this.prisma.auditLog.create({
+      data: {
+        actorId: user.id,
+        actorEmail: user.email,
+        actorRole: user.role,
+        action: 'LOGIN_SUCCESS',
+        entityType: 'Auth',
+        entityId: user.id,
+        summary: `Đăng nhập thành công (${user.role})`,
+      },
+    });
 
     return {
       accessToken,
