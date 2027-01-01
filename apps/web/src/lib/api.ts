@@ -9,6 +9,21 @@ import type {
   VerificationResponse,
 } from '../types/portfolio';
 
+export const staticDemo = import.meta.env.VITE_STATIC_DEMO === 'true';
+
+async function readDemo<T>(file: string): Promise<T> {
+  const response = await fetch('/demo/' + file);
+  if (!response.ok) throw new Error('Demo data unavailable');
+  return response.json();
+}
+
+async function demoVerification(code: string) {
+  const records = await readDemo<VerificationResponse[]>('records.json');
+  const record = records.find(item => item.achievement.verificationCode === code);
+  if (!record) throw new Error('Không tìm thấy mã / Code not found');
+  return record;
+}
+
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(
   /\/$/,
   '',
@@ -78,6 +93,7 @@ async function request<T>(
 }
 
 export function getCvDownloadUrl(lang: 'vi' | 'en'): string {
+  if (staticDemo) return `/demo/cv-${lang}.pdf`;
   return `${API_BASE}/cv/pdf?lang=${lang}`;
 }
 
@@ -90,19 +106,33 @@ export async function sha256FileBrowser(file: File): Promise<string> {
 }
 
 export const api = {
-  getPortfolio: () => request<PortfolioPayload>('/portfolio'),
-  getHealth: () => request<HealthPayload>('/health'),
+  getPortfolio: () => staticDemo
+    ? readDemo<PortfolioPayload>('portfolio.json')
+    : request<PortfolioPayload>('/portfolio'),
+  getHealth: () => staticDemo ? Promise.resolve(null) : request<HealthPayload>('/health'),
   getVerification: (code: string) =>
-    request<VerificationResponse>(`/verify/${encodeURIComponent(code)}`),
-  checkHash: (code: string, sha256: string) =>
-    request<TamperCheckResponse>(
+    staticDemo ? demoVerification(code) : request<VerificationResponse>(`/verify/${encodeURIComponent(code)}`),
+  checkHash: async (code: string, sha256: string): Promise<TamperCheckResponse> => {
+    if (staticDemo) {
+      const { achievement } = await demoVerification(code);
+      const expectedHash = achievement.evidenceSha256.toLowerCase();
+      const matched = sha256 === expectedHash;
+      return {
+        verificationCode: code, expectedHash, actualHash: sha256, matched,
+        verdict: matched ? 'INTACT' : 'TAMPERED',
+        checkedAt: new Date().toISOString(),
+      };
+    }
+    return request<TamperCheckResponse>(
       `/verify/${encodeURIComponent(code)}/check-hash`,
       {
         method: 'POST',
         body: JSON.stringify({ sha256 }),
       },
-    ),
+    );
+  },
   checkFile: (code: string, file: File) => {
+    if (staticDemo) throw new Error('Web Crypto requires HTTPS');
     const formData = new FormData();
     formData.append('file', file);
     return request<TamperCheckResponse>(

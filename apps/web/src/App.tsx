@@ -1,3 +1,4 @@
+import { staticDemo } from './lib/api';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { I18nProvider } from './lib/i18n';
 import { DashboardPage } from './pages/DashboardPage';
@@ -12,7 +13,7 @@ export function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/verify" element={<VerifyPage />} />
           <Route path="/verify/:code" element={<VerifyPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          {!staticDemo && <Route path="/admin" element={<AdminPage />} />}
           <Route path="*" element={<DashboardPage />} />
         </Routes>
       </BrowserRouter>

@@ -1,3 +1,4 @@
+import { staticDemo } from '../lib/api';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
@@ -173,7 +174,7 @@ export function TopTokenBar({
                     : 'bg-plate-amber'
                 }`}
               />
-              {health
+              {staticDemo ? t('DEMO · CHỈ ĐỌC', 'READ-ONLY DEMO') : health
                 ? `API ${health.dbLatencyMs}ms`
                 : t('ĐANG KIỂM TRA', 'CHECKING')}
             </span>
@@ -224,13 +225,13 @@ export function TopTokenBar({
             {t('XÁC THỰC', 'VERIFY')}
           </Link>
 
-          <Link
+          {!staticDemo && (<Link
             to="/admin"
             className="hidden sm:inline-flex items-center gap-1 border border-plate-ink px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-plate-ink transition-colors hover:bg-plate-ink hover:text-plate-ground"
           >
             {t('QUẢN TRỊ', 'ADMIN')}
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </Link>)}
 
           <button
             type="button"
@@ -275,13 +276,13 @@ export function TopTokenBar({
             >
               {t('XÁC THỰC QR', 'VERIFY')}
             </Link>
-            <Link
+            {!staticDemo && (<Link
               to="/admin"
               onClick={() => setMenuOpen(false)}
               className="plate-btn-primary flex-1 py-2"
             >
               {t('QUẢN TRỊ / DUYỆT', 'ADMIN / VERIFIER')}
-            </Link>
+            </Link>)}
           </div>
         </div>
       )}

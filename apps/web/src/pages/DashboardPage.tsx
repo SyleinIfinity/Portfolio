@@ -31,7 +31,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import { api, getCvDownloadUrl } from '../lib/api';
+import { api, getCvDownloadUrl, staticDemo } from '../lib/api';
 import { useI18n } from '../lib/i18n';
 import {
   PlateFrame,
@@ -997,7 +997,7 @@ export function DashboardPage() {
                         </PlateFrame>
                       ) : (
                         <div className="border-t border-b border-dashed border-plate-hairline py-4 font-mono text-[11px] text-plate-muted leading-relaxed">
-                          {ach.verifierNote ||
+                          {ach.verifierNote || (staticDemo && t('Dữ liệu mẫu chỉ đọc', 'Read-only demo')) ||
                             t(
                               'Sẵn sàng kiểm tra mã băm SHA-256 công khai và ký duyệt Ed25519 qua Cổng Người xác thực (/admin).',
                               'Publicly hash-verifiable; ready for live Verifier Ed25519 signing in /admin.',
@@ -1175,23 +1175,23 @@ export function DashboardPage() {
               VNNIC e-Portfolio
             </div>
             <div className="flex flex-wrap items-center gap-5">
-              <a
+              {!staticDemo && (<a
                 href="/api/docs"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-plate-ink"
               >
                 OpenAPI Docs
-              </a>
+              </a>)}
               <Link
                 to="/verify/UTE-VNPT-2026-01"
                 className="hover:text-plate-ink"
               >
                 {t('Cổng Xác thực', 'Verify Portal')}
               </Link>
-              <Link to="/admin" className="hover:text-plate-ink">
+              {!staticDemo && (<Link to="/admin" className="hover:text-plate-ink">
                 {t('Quản trị & Duyệt', 'Admin & Verifier')}
-              </Link>
+              </Link>)}
             </div>
           </footer>
         </main>

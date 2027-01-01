@@ -1,5 +1,14 @@
 # Hồ sơ Năng lực số e-Portfolio — Phan Văn Khánh (UTE – VNNIC 2026 · Bảng A)
 
+## Triển khai tạm trên Vercel
+
+Chọn nhánh `deploy/vercel`, thư mục gốc repo và preset **Other**. Dùng các lệnh trong `vercel.json`.
+
+- Để trống `VITE_API_BASE_URL` khi VPS ngừng hoạt động. Bản tĩnh dùng dữ liệu mẫu trong `deploy/demo`, gồm hồ sơ, kết quả xác thực tại thời điểm xuất và hai bản CV. Trình duyệt đối chiếu SHA-256 cục bộ. Không có quản trị hay cập nhật trạng thái trực tiếp. Mã QR vẫn trỏ tới tên miền trong hồ sơ.
+- Khi API hoạt động, đặt `VITE_API_BASE_URL` thành URL HTTPS đầy đủ có đuôi `/api`, thêm origin của frontend vào `CORS_ORIGINS` trên backend rồi build lại.
+- Để tạo lại dữ liệu mẫu từ seed trên Linux, cài PostgreSQL và OpenSSL, chạy `npm ci`, `npm run db:generate`, rồi `sh deploy/refresh-demo.sh` từ gốc repo. Script dùng PostgreSQL tạm và khóa ký demo mới.
+
+
 > Cuộc thi Thiết kế Hồ sơ Năng lực số **e-Portfolio năm 2026** — Chủ đề *“Dấu ấn UTE – Định danh số, kiến tạo năng lực”*  
 > Thí sinh: **Phan Văn Khánh** (`K23 · Lớp 23T1 · MSSV 23115053122114`) — Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng  
 > Bảng thi: **Bảng A – Tự phát triển (Code · Cá nhân)**

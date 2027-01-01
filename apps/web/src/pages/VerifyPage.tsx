@@ -336,7 +336,7 @@ export function VerifyPage() {
                         {record.achievement.verifiedBy
                           ? `${record.achievement.verifiedBy.name}${record.achievement.verifiedBy.organization ? ` · ${record.achievement.verifiedBy.organization}` : ''}`
                           : t(
-                              'Chưa duyệt (đăng nhập /admin bằng tài khoản Verifier để ký)',
+                              'Chưa có chữ ký của người xác thực',
                               'Awaiting Verifier signature',
                             )}
                       </dd>

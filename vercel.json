@@ -1,6 +1,6 @@
 {
-  "installCommand": "npm install",
-  "buildCommand": "npm run build -w apps/web",
+  "installCommand": "npm ci --workspace apps/web --include=dev",
+  "buildCommand": "sh deploy/vercel-build.sh",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     {
