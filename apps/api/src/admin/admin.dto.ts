@@ -44,6 +44,12 @@ export class UpdateProfileDto {
   @IsOptional() @IsString() domain?: string;
   @IsOptional() @IsString() englishNoteVi?: string;
   @IsOptional() @IsString() englishNoteEn?: string;
+  @IsOptional() @IsString() focusVi?: string;
+  @IsOptional() @IsString() focusEn?: string;
+  @IsOptional() @IsString() availabilityVi?: string;
+  @IsOptional() @IsString() availabilityEn?: string;
+  @IsOptional() @IsString() contactNoteVi?: string;
+  @IsOptional() @IsString() contactNoteEn?: string;
 }
 
 export class EducationDto {
@@ -89,6 +95,17 @@ export class ProjectDto {
   @IsOptional() @IsString() architectureMermaid?: string | null;
   @IsString() impactVi: string;
   @IsString() impactEn: string;
+  @IsOptional() @IsString() teamSize?: string;
+  @IsOptional() @IsArray() @IsString({ each: true }) responsibilitiesVi?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) responsibilitiesEn?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) deliverablesVi?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) deliverablesEn?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) challengesVi?: string[];
+  @IsOptional() @IsArray() @IsString({ each: true }) challengesEn?: string[];
+  @IsOptional() @IsString() lessonsVi?: string;
+  @IsOptional() @IsString() lessonsEn?: string;
+  @IsOptional() @IsString() coverImageUrl?: string | null;
+  @IsOptional() @IsArray() @IsString({ each: true }) galleryUrls?: string[];
   @IsArray() @IsString({ each: true }) techStack: string[];
   @IsArray() @IsEnum(DigitalDomain, { each: true }) digitalDomains: DigitalDomain[];
   @IsOptional() @IsString() repoUrl?: string | null;

@@ -102,30 +102,60 @@ export class CryptoService {
     if (
       !relativeOrAbsPath ||
       relativeOrAbsPath.includes('..') ||
+      relativeOrAbsPath.includes('\\') ||
       relativeOrAbsPath.includes('\0')
     ) {
       return null;
     }
+
+    const mediaDirs = [
+      process.env.MEDIA_DIR?.trim()
+        ? path.resolve(process.env.MEDIA_DIR.trim())
+        : null,
+      '/root/portfolio/media',
+      path.resolve(process.cwd(), 'storage/media'),
+    ].filter((dir): dir is string => Boolean(dir));
+
+    // 1. Check structured /media/<folder>/<file> relative path inside MEDIA_DIR
+    const normalized = relativeOrAbsPath.replace(/^\/+/, '');
+    const relMedia = normalized.startsWith('media/')
+      ? normalized.slice('media/'.length)
+      : normalized;
+    const segments = relMedia.split('/').filter(Boolean);
+    if (
+      segments.length > 0 &&
+      segments.length <= 4 &&
+      segments.every((s) => /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(s))
+    ) {
+      for (const dir of mediaDirs) {
+        const candidate = path.resolve(dir, ...segments);
+        if (!candidate.startsWith(dir + path.sep)) {
+          continue;
+        }
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+          return this.sha256Buffer(fs.readFileSync(candidate));
+        }
+      }
+    }
+
+    // 2. Fallback to bundled evidence directories by basename
     const fileName = path.basename(relativeOrAbsPath);
     if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(fileName)) {
       return null;
     }
-
-    const allowedDirs = [
+    const bundledDirs = [
       path.resolve(process.cwd(), 'assets/evidence'),
       path.resolve(process.cwd(), 'apps/api/assets/evidence'),
       path.resolve(process.cwd(), '../web/public/evidence'),
       path.resolve(process.cwd(), 'apps/web/public/evidence'),
     ];
-
-    for (const dir of allowedDirs) {
+    for (const dir of bundledDirs) {
       const candidate = path.resolve(dir, fileName);
       if (!candidate.startsWith(dir + path.sep)) {
         continue;
       }
       if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-        const content = fs.readFileSync(candidate);
-        return this.sha256Buffer(content);
+        return this.sha256Buffer(fs.readFileSync(candidate));
       }
     }
     return null;

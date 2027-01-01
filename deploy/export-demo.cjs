@@ -2,6 +2,7 @@
 const { writeFileSync, mkdirSync } = require('node:fs');
 const { PrismaService } = require('../apps/api/dist/prisma/prisma.service');
 const { CryptoService } = require('../apps/api/dist/crypto/crypto.service');
+const { MediaService } = require("../apps/api/dist/media/media.service");
 const { SeedService } = require('../apps/api/dist/seed/seed.service');
 const { PortfolioService } = require('../apps/api/dist/portfolio/portfolio.service');
 const { VerificationService } = require('../apps/api/dist/verification/verification.service');
@@ -14,7 +15,7 @@ async function exportDemo() {
       throw new Error('Use a fresh demo database.');
     }
     const crypto = new CryptoService();
-    await new SeedService(db, crypto).seedIfEmpty();
+    await new SeedService(db, crypto, new MediaService(db, crypto)).seedIfEmpty();
     const portfolio = new PortfolioService(db, crypto);
     const verification = new VerificationService(db, crypto);
     const cv = new CvService(portfolio);

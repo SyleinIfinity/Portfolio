@@ -22,6 +22,25 @@ export type ExperienceType =
   | 'CLUB'
   | 'WORK';
 
+export type MediaCategory = 'AVATAR' | 'EVIDENCE' | 'PROJECT' | 'GENERAL';
+
+export interface MediaAsset {
+  id: string;
+  filename: string;
+  folder: string;
+  storagePath: string;
+  originalName: string;
+  mimeType: string;
+  sizeBytes: number;
+  sha256: string;
+  url: string;
+  category: MediaCategory;
+  altVi?: string | null;
+  altEn?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Profile {
   id: string;
   fullName: string;
@@ -50,6 +69,12 @@ export interface Profile {
   domain: string;
   englishNoteVi: string;
   englishNoteEn: string;
+  focusVi: string;
+  focusEn: string;
+  availabilityVi: string;
+  availabilityEn: string;
+  contactNoteVi: string;
+  contactNoteEn: string;
   updatedAt: string;
 }
 
@@ -99,6 +124,17 @@ export interface Project {
   architectureMermaid?: string | null;
   impactVi: string;
   impactEn: string;
+  teamSize: string;
+  responsibilitiesVi: string[];
+  responsibilitiesEn: string[];
+  deliverablesVi: string[];
+  deliverablesEn: string[];
+  challengesVi: string[];
+  challengesEn: string[];
+  lessonsVi: string;
+  lessonsEn: string;
+  coverImageUrl?: string | null;
+  galleryUrls: string[];
   techStack: string[];
   digitalDomains: DigitalDomain[];
   repoUrl?: string | null;

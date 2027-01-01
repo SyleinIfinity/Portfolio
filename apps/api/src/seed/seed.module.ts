@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
+import { MediaModule } from '../media/media.module';
 import { SeedService } from './seed.service';
 
 @Module({
+  imports: [MediaModule],
   providers: [SeedService],
   exports: [SeedService],
 })

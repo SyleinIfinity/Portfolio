@@ -1,34 +1,34 @@
 [
   {
     "achievement": {
-      "id": "cmycxzhm5000hf7dlb1jzuu12",
+      "id": "cmyczize3000nf7zphkdh8ah6",
       "verificationCode": "UTE-VNPT-2026-01",
       "titleVi": "Hoàn thành Học kỳ Doanh nghiệp tại VNPT Quảng Ngãi (Điểm 9.5/10)",
-      "titleEn": "Enterprise Internship Completion at VNPT Quang Ngai (Score: 9.5/10)",
+      "titleEn": "Enterprise Internship Completion at VNPT Quang Ngai (9.5/10)",
       "issuerVi": "Viễn thông Quảng Ngãi – Chi nhánh Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT)",
       "issuerEn": "VNPT Quang Ngai – Vietnam Posts and Telecommunications Group",
       "issueDate": "26/11/2026",
       "category": "INTERNSHIP",
       "digitalDomain": "DATA_INFO",
-      "descriptionVi": "Phiếu nhận xét chính thức có dấu đỏ VNPT Quảng Ngãi (Phó Giám đốc Nguyễn Nho Túy ký ngày 26/11/2026, GVHD ThS. Đỗ Phú Huy): đánh giá 9.5/10 về tính chuyên cần, trách nhiệm, nắm bắt nhanh quy trình, rà soát sai sót dữ liệu và hoàn thành tốt nhiệm vụ xử lý/biên mục/số hóa tài liệu cùng đề tài Chính quyền số.",
-      "descriptionEn": "Official red-stamped enterprise evaluation signed by Deputy Director Nguyen Nho Tuy (26/11/2026, advisor MSc. Do Phu Huy): 9.5/10 rating for punctuality, ownership, fast requirement comprehension, data QA, and delivery on document digitization & Digital Government research.",
+      "descriptionVi": "Phiếu nhận xét chính thức có dấu đỏ VNPT Quảng Ngãi (ký ngày 26/11/2026): đánh giá 9.5/10 về tinh thần trách nhiệm, kiểm soát chất lượng dữ liệu, số hóa tài liệu và khảo sát hệ thống Chính quyền số.",
+      "descriptionEn": "Official stamped evaluation from VNPT Quang Ngai (26/11/2026) rating 9.5/10 for ownership, data QA, document digitization, and Digital Government analysis.",
       "officialUrl": "https://vnpt.com.vn",
-      "evidenceFilePath": "/evidence/vnpt-eval-p1.jpg",
+      "evidenceFilePath": "/media/credentials/vnpt-2026/vnpt-eval-p1.jpg",
       "evidenceGallery": [
-        "/evidence/vnpt-eval-p1.jpg",
-        "/evidence/vnpt-eval-p2.jpg"
+        "/media/credentials/vnpt-2026/vnpt-eval-p1.jpg",
+        "/media/credentials/vnpt-2026/vnpt-eval-p2.jpg"
       ],
       "evidenceSha256": "c5f7c1d2e8403fd301656caa9de4521762a3e9aef82b8f80bde00d11bfa7530c",
       "verificationStatus": "VERIFIED",
-      "verifiedById": "cmycxzhlo0001f7dlt2iw1p5s",
+      "verifiedById": "cmyczizdd0007f7zpxpc72a88",
       "verifiedAt": "2026-12-28T09:00:00.000Z",
-      "signatureEd25519": "bH7vZ+LBTVMM1PhWN1x3lVlWyOrIhwGtzreeeddrwYU4C+aQiVumctpLotUjCED0logZzhDWaMx1Fq8pdBFnAA==",
-      "verifierNote": "Đã đối chiếu ảnh scan Phiếu nhận xét có con dấu đỏ VNPT Quảng Ngãi (2 trang, 9.5/10) và khớp mã băm SHA-256.",
+      "signatureEd25519": "DcaDXV3bFG10TieGDtX2o+/hKt+D0bCit1pEIbV77IvgpufdO2aUUFcm/QQETXK2qXj+B7vw5TfGhygs027AAA==",
+      "verifierNote": "Đã đối chiếu ảnh scan Phiếu nhận xét có dấu đỏ VNPT Quảng Ngãi (2 trang, 9.5/10).",
       "sortOrder": 1,
-      "createdAt": "2027-01-01T12:01:26.766Z",
-      "updatedAt": "2027-01-01T12:01:26.766Z",
+      "createdAt": "2027-01-01T12:44:35.884Z",
+      "updatedAt": "2027-01-01T12:44:35.884Z",
       "verifiedBy": {
-        "name": "Hội đồng Xác thực Minh chứng (Demo)",
+        "name": "Hội đồng Xác thực · Khoa Công nghệ số",
         "title": "Người xác thực · Khoa Công nghệ số",
         "organization": "Trường ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng"
       }
@@ -42,8 +42,8 @@
     },
     "cryptography": {
       "algorithm": "Ed25519 + SHA-256",
-      "publicKeyFingerprint": "C4C5B50A6BA6C4CC",
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA3V0/uLEBAor6BPWNSiJbyVzn6QmNqpDjJazVFEGkFJc=\n-----END PUBLIC KEY-----\n",
+      "publicKeyFingerprint": "C38395D6288C6F4F",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA/wZm3brQzjBbi5gHJqi7VoWmQaPVe1myirMYPpe88Cs=\n-----END PUBLIC KEY-----\n",
       "signatureValid": true,
       "verifyUrl": "https://phanvankhanh.id.vn/verify/UTE-VNPT-2026-01",
       "qrDataUrl": "data:image/png;base64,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"
@@ -51,7 +51,7 @@
   },
   {
     "achievement": {
-      "id": "cmycxzhm5000if7dldd0sk1kj",
+      "id": "cmyczize3000of7zpznmmp9za",
       "verificationCode": "UTE-SCHOLAR-2025-01",
       "titleVi": "Học bổng Khuyến khích Học tập loại Xuất sắc (2 học kỳ liên tiếp)",
       "titleEn": "Excellent Academic Scholarship (2 Consecutive Semesters)",
@@ -60,22 +60,22 @@
       "issueDate": "2025–2026",
       "category": "SCHOLARSHIP",
       "digitalDomain": "PROBLEM_SOLVING",
-      "descriptionVi": "Duy trì kết quả học tập xuất sắc ngành Công nghệ thông tin (GPA tích lũy 3.57/4.0 – xếp loại Giỏi), đạt học bổng khuyến khích học tập loại Xuất sắc 2 học kỳ liên tiếp.",
-      "descriptionEn": "Maintained 3.57/4.0 cumulative GPA in Information Technology and earned Excellent Academic Scholarships across two consecutive semesters.",
+      "descriptionVi": "Duy trì GPA tích lũy 3.57/4.0 ngành Công nghệ thông tin và nhận Học bổng Xuất sắc trong 2 học kỳ liên tiếp.",
+      "descriptionEn": "Maintained a 3.57/4.0 cumulative GPA in IT and received Excellent Academic Scholarships for two consecutive semesters.",
       "officialUrl": "https://ute.udn.vn",
       "evidenceFilePath": null,
       "evidenceGallery": [],
       "evidenceSha256": "6d7fe3038c69622b95cf56b2e0fd0b53de61d2baf033f1862cb31db9fb208a8e",
       "verificationStatus": "VERIFIED",
-      "verifiedById": "cmycxzhlo0001f7dlt2iw1p5s",
+      "verifiedById": "cmyczizdd0007f7zpxpc72a88",
       "verifiedAt": "2026-12-28T09:15:00.000Z",
-      "signatureEd25519": "YBoFNrELE2/dXuPV8k1l2Mf9MWiwcHxDxuESanFGGEVG/J+Vqt0iP/k8Xhe9PIpuJVHngogiJ4iSwVMBhysgCA==",
-      "verifierNote": "Đã đối chiếu bảng điểm & hồ sơ học tập sinh viên lớp 23T1 (GPA 3.57/4.0).",
+      "signatureEd25519": "Z1NE3TAS9wlWwvILSpnCaxTkNlz7hzE1+bo1aIAXDWeA1PPSmHSKsEUAg/mEEjIEZdI5yG5VsZCi8cEmiCGkCg==",
+      "verifierNote": "Đã đối chiếu bảng điểm học tập (GPA 3.57/4.0).",
       "sortOrder": 2,
-      "createdAt": "2027-01-01T12:01:26.766Z",
-      "updatedAt": "2027-01-01T12:01:26.766Z",
+      "createdAt": "2027-01-01T12:44:35.884Z",
+      "updatedAt": "2027-01-01T12:44:35.884Z",
       "verifiedBy": {
-        "name": "Hội đồng Xác thực Minh chứng (Demo)",
+        "name": "Hội đồng Xác thực · Khoa Công nghệ số",
         "title": "Người xác thực · Khoa Công nghệ số",
         "organization": "Trường ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng"
       }
@@ -89,54 +89,11 @@
     },
     "cryptography": {
       "algorithm": "Ed25519 + SHA-256",
-      "publicKeyFingerprint": "C4C5B50A6BA6C4CC",
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA3V0/uLEBAor6BPWNSiJbyVzn6QmNqpDjJazVFEGkFJc=\n-----END PUBLIC KEY-----\n",
+      "publicKeyFingerprint": "C38395D6288C6F4F",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA/wZm3brQzjBbi5gHJqi7VoWmQaPVe1myirMYPpe88Cs=\n-----END PUBLIC KEY-----\n",
       "signatureValid": true,
       "verifyUrl": "https://phanvankhanh.id.vn/verify/UTE-SCHOLAR-2025-01",
       "qrDataUrl": "data:image/png;base64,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"
-    }
-  },
-  {
-    "achievement": {
-      "id": "cmycxzhm5000jf7dllw4bk55p",
-      "verificationCode": "UTE-COMM-2025-01",
-      "titleVi": "Điểm Hoạt động Phục vụ Cộng đồng đạt tối đa 100/100 (Năm học 2024–2025)",
-      "titleEn": "100/100 Community Service Activity Score (2024–2025)",
-      "issuerVi": "Khoa Công nghệ số & Đoàn Trường ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng",
-      "issuerEn": "Faculty of Digital Technology & Youth Union, UTE – University of Danang",
-      "issueDate": "2025",
-      "category": "COMMUNITY",
-      "digitalDomain": "COMM_COLLAB",
-      "descriptionVi": "Tham gia trọn vẹn 10 hoạt động cộng đồng & Đoàn–Hội đạt điểm tối đa 100/100: Chủ nhật Xanh (2024, 2025), Ngày hội Tân sinh viên 2024, CLB Tiếng Anh UEC, Tuyên truyền chủ quyền biển đảo Việt Nam, Talkshow SEIZE THE DAY. (Mục này để sẵn trạng thái CHỜ DUYỆT để BGK thử nghiệm luồng ký chứng thực Verifier).",
-      "descriptionEn": "Completed 10 university and faculty community programs achieving 100/100 points (Green Sunday 2024 & 2025, Freshman Festival, UEC English Club, Sea & Islands Sovereignty campaign, SEIZE THE DAY Talkshow). Seeded as PENDING so judges can test the live Verifier signing flow.",
-      "officialUrl": "https://ute.udn.vn",
-      "evidenceFilePath": null,
-      "evidenceGallery": [],
-      "evidenceSha256": "62c4d2f7ba5b0dbe971e7cf6d8d3be0b79067f9fb71568b9fafecddea89dda1f",
-      "verificationStatus": "PENDING",
-      "verifiedById": null,
-      "verifiedAt": null,
-      "signatureEd25519": null,
-      "verifierNote": null,
-      "sortOrder": 3,
-      "createdAt": "2027-01-01T12:01:26.766Z",
-      "updatedAt": "2027-01-01T12:01:26.766Z",
-      "verifiedBy": null
-    },
-    "owner": {
-      "fullName": "Phan Văn Khánh",
-      "domain": "phanvankhanh.id.vn",
-      "universityVi": "Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng",
-      "cohort": "K23 · Lớp 23T1",
-      "studentId": "23115053122114"
-    },
-    "cryptography": {
-      "algorithm": "Ed25519 + SHA-256",
-      "publicKeyFingerprint": "C4C5B50A6BA6C4CC",
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA3V0/uLEBAor6BPWNSiJbyVzn6QmNqpDjJazVFEGkFJc=\n-----END PUBLIC KEY-----\n",
-      "signatureValid": false,
-      "verifyUrl": "https://phanvankhanh.id.vn/verify/UTE-COMM-2025-01",
-      "qrDataUrl": "data:image/png;base64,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"
     }
   }
 ]

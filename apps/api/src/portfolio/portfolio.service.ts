@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { DigitalDomain, VerificationStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../crypto/crypto.service';
@@ -182,6 +182,14 @@ export class PortfolioService {
         generatedAt: new Date().toISOString(),
       },
     };
+  }
+
+  async getProjectBySlug(slug: string) {
+    const project = await this.prisma.project.findUnique({ where: { slug } });
+    if (!project) {
+      throw new NotFoundException('Project not found');
+    }
+    return project;
   }
 
   async getHealth() {

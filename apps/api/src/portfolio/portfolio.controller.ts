@@ -1,4 +1,4 @@
-import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
+import { Controller, Get, HttpStatus, Param, Res } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { PortfolioService } from './portfolio.service';
@@ -11,6 +11,11 @@ export class PortfolioController {
   @Get('portfolio')
   getPortfolio() {
     return this.portfolioService.getPublicPortfolio();
+  }
+
+  @Get('projects/:slug')
+  getProjectBySlug(@Param('slug') slug: string) {
+    return this.portfolioService.getProjectBySlug(slug);
   }
 
   @Get('health')

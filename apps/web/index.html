@@ -3,26 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F5F4F6" />
-    <title>Phan Văn Khánh — Hồ sơ Năng lực số e-Portfolio (UTE · .id.vn)</title>
+    <meta name="theme-color" content="#F6F8FB" />
+    <title>Phan Văn Khánh — Fullstack &amp; DevOps Engineer</title>
     <meta
       name="description"
-      content="Hồ sơ năng lực số có chứng thực mật mã Ed25519 + SHA-256 của Phan Văn Khánh (Fullstack & DevOps Engineer, UTE – Đại học Đà Nẵng)."
+      content="Portfolio của Phan Văn Khánh — Kỹ sư Fullstack & DevOps tại Đà Nẵng. Tập trung vào Backend (NestJS, .NET, Java), Linux/Docker, CI/CD và phân tích nghiệp vụ."
     />
     <meta
       property="og:title"
-      content="Phan Văn Khánh — Verified Engineering e-Portfolio (UTE · .id.vn)"
+      content="Phan Văn Khánh — Fullstack & DevOps Engineer"
     />
     <meta
       property="og:description"
-      content="Fullstack & DevOps e-Portfolio tích hợp 6 miền năng lực số (TT 02/2025/TT-BGDĐT), chữ ký số Ed25519 + SHA-256 và CV PDF động."
+      content="Dự án, kỹ năng, kinh nghiệm thực tế và chứng chỉ của Phan Văn Khánh (Fullstack & DevOps Engineer)."
     />
     <meta property="og:type" content="website" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5F4F6' stroke='%2316181A' stroke-width='2.5'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='monospace' font-size='18' font-weight='600' fill='%2316181A'%3EPVK%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%2318181B'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='22' font-weight='600' fill='%23FAFAFA'%3EPK%3C/text%3E%3C/svg%3E"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio_theme');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#0B1120');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

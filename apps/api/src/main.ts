@@ -7,6 +7,7 @@ import * as fs from 'fs';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { PrismaExceptionFilter } from './common/prisma-exception.filter';
+import { ensureMediaDir } from './media/media.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -65,6 +66,10 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new PrismaExceptionFilter());
+
+  // Serve runtime uploaded media from dedicated MEDIA_DIR (/root/portfolio/media)
+  const mediaDir = ensureMediaDir();
+  app.use('/media', express.static(mediaDir, { maxAge: '7d' }));
 
   // Serve bundled evidence assets directly when API runs standalone (e.g. Render)
   const evidenceDir = [

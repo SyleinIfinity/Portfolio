@@ -55,6 +55,13 @@ enum ExperienceType {
   WORK
 }
 
+enum MediaCategory {
+  AVATAR
+  EVIDENCE
+  PROJECT
+  GENERAL
+}
+
 model User {
   id                  String        @id @default(cuid())
   email               String        @unique
@@ -97,6 +104,12 @@ model Profile {
   domain         String
   englishNoteVi  String
   englishNoteEn  String
+  focusVi        String   @default("")
+  focusEn        String   @default("")
+  availabilityVi String   @default("")
+  availabilityEn String   @default("")
+  contactNoteVi  String   @default("")
+  contactNoteEn  String   @default("")
   updatedAt      DateTime @updatedAt
 }
 
@@ -150,6 +163,17 @@ model Project {
   architectureMermaid String?
   impactVi            String
   impactEn            String
+  teamSize            String          @default("")
+  responsibilitiesVi  String[]        @default([])
+  responsibilitiesEn  String[]        @default([])
+  deliverablesVi      String[]        @default([])
+  deliverablesEn      String[]        @default([])
+  challengesVi        String[]        @default([])
+  challengesEn        String[]        @default([])
+  lessonsVi           String          @default("")
+  lessonsEn           String          @default("")
+  coverImageUrl       String?
+  galleryUrls         String[]        @default([])
   techStack           String[]
   digitalDomains      DigitalDomain[]
   repoUrl             String?
@@ -234,4 +258,21 @@ model AuditLog {
   entityId   String?
   summary    String
   createdAt  DateTime @default(now())
+}
+
+model MediaAsset {
+  id           String        @id @default(cuid())
+  filename     String
+  folder       String        @default("general")
+  storagePath  String        @unique
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  sha256       String
+  url          String        @unique
+  category     MediaCategory @default(GENERAL)
+  altVi        String?
+  altEn        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }

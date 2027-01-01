@@ -4,7 +4,10 @@ import type {
   AuthUser,
   BlogPost,
   HealthPayload,
+  MediaAsset,
+  MediaCategory,
   PortfolioPayload,
+  Project,
   TamperCheckResponse,
   VerificationResponse,
 } from '../types/portfolio';
@@ -109,6 +112,13 @@ export const api = {
   getPortfolio: () => staticDemo
     ? readDemo<PortfolioPayload>('portfolio.json')
     : request<PortfolioPayload>('/portfolio'),
+  getProjectBySlug: async (slug: string) => {
+    if (!staticDemo) return request<Project>(`/projects/${encodeURIComponent(slug)}`);
+    const { projects } = await readDemo<PortfolioPayload>('portfolio.json');
+    const project = projects.find(item => item.slug === slug);
+    if (!project) throw new Error('Không tìm thấy dự án / Project not found');
+    return project;
+  },
   getHealth: () => staticDemo ? Promise.resolve(null) : request<HealthPayload>('/health'),
   getVerification: (code: string) =>
     staticDemo ? demoVerification(code) : request<VerificationResponse>(`/verify/${encodeURIComponent(code)}`),
@@ -181,6 +191,49 @@ export const api = {
     request<{ resetAt: string; counts: Record<string, number> }>(
       '/admin/reset-demo',
       { method: 'POST' },
+      true,
+    ),
+
+  // Media library
+  listMedia: (filter?: { category?: MediaCategory; folder?: string }) => {
+    const params = new URLSearchParams();
+    if (filter?.category) params.set('category', filter.category);
+    if (filter?.folder) params.set('folder', filter.folder);
+    const qs = params.toString();
+    return request<MediaAsset[]>(qs ? `/media?${qs}` : '/media');
+  },
+  listAdminMedia: (filter?: { category?: MediaCategory; folder?: string }) => {
+    const params = new URLSearchParams();
+    if (filter?.category) params.set('category', filter.category);
+    if (filter?.folder) params.set('folder', filter.folder);
+    const qs = params.toString();
+    return request<MediaAsset[]>(qs ? `/admin/media?${qs}` : '/admin/media', {}, true);
+  },
+  uploadMedia: (
+    file: File,
+    meta: {
+      category?: MediaCategory;
+      subFolder?: string;
+      altVi?: string;
+      altEn?: string;
+    } = {},
+  ) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (meta.category) formData.append('category', meta.category);
+    if (meta.subFolder) formData.append('subFolder', meta.subFolder);
+    if (meta.altVi) formData.append('altVi', meta.altVi);
+    if (meta.altEn) formData.append('altEn', meta.altEn);
+    return request<MediaAsset>(
+      '/admin/media/upload',
+      { method: 'POST', body: formData },
+      true,
+    );
+  },
+  deleteMedia: (id: string) =>
+    request<{ deleted: boolean; id: string; storagePath: string }>(
+      `/admin/media/${encodeURIComponent(id)}`,
+      { method: 'DELETE' },
       true,
     ),
 

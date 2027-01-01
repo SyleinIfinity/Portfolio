@@ -121,8 +121,15 @@ describe('RBAC RolesGuard & Dynamic PII-safe CV PDF', () => {
     const viPdf = await cvService.generatePdf('vi');
     const enPdf = await cvService.generatePdf('en');
 
+    const countPages = (buf: Buffer) =>
+      (buf.toString('latin1').match(/\/Type \/Page\b/g) || []).length;
+
     expect(viPdf.subarray(0, 5).toString('utf8')).toBe('%PDF-');
     expect(enPdf.subarray(0, 5).toString('utf8')).toBe('%PDF-');
     expect(viPdf.length).toBeGreaterThan(5000);
+    expect(countPages(viPdf)).toBeGreaterThanOrEqual(1);
+    expect(countPages(viPdf)).toBeLessThanOrEqual(2);
+    expect(countPages(enPdf)).toBeGreaterThanOrEqual(1);
+    expect(countPages(enPdf)).toBeLessThanOrEqual(2);
   });
 });

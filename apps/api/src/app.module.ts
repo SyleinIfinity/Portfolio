@@ -8,6 +8,7 @@ import { PortfolioModule } from './portfolio/portfolio.module';
 import { AdminModule } from './admin/admin.module';
 import { VerificationModule } from './verification/verification.module';
 import { CvModule } from './cv/cv.module';
+import { MediaModule } from './media/media.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { CvModule } from './cv/cv.module';
     PrismaModule,
     CryptoModule,
     AuthModule,
+    MediaModule,
     SeedModule,
     PortfolioModule,
     AdminModule,
